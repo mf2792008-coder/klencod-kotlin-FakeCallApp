@@ -85,12 +85,10 @@ fun Glyph(kind: Ic, color: Color, dp: Dp) {
                 Ic.MSG -> drawPath(MSG_PATH, color)
                 Ic.VIDEO -> drawPath(VIDEO_PATH, color)
                 Ic.MORE -> {
-                    val r = size.toPx() * 0.12f
-                    val cx = center.x
-                    val cy = center.y
-                    drawCircle(color, r, androidx.compose.ui.geometry.Offset(cx, cy - size.toPx() * 0.32f))
-                    drawCircle(color, r, androidx.compose.ui.geometry.Offset(cx, cy))
-                    drawCircle(color, r, androidx.compose.ui.geometry.Offset(cx, cy + size.toPx() * 0.32f))
+                    // 3 نقاط رأسية على شبكة 24×24
+                    drawCircle(color, 2f, androidx.compose.ui.geometry.Offset(12f, 5f))
+                    drawCircle(color, 2f, androidx.compose.ui.geometry.Offset(12f, 12f))
+                    drawCircle(color, 2f, androidx.compose.ui.geometry.Offset(12f, 19f))
                 }
                 Ic.PERSON -> drawPath(PERSON_PATH, color)
             }
