@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.Dp
 
 /** نفس أيقونات التصميم القديم (SVG بمقياس 24×24) مرسومة بـ Canvas من غير مكتبات أيقونات. */
-enum class Ic { PHONE, DECLINE, REC, HOLD, BT, SPEAKER, MUTE, KEYPAD, MSG, VIDEO, PERSON }
+enum class Ic { PHONE, DECLINE, REC, HOLD, BT, SPEAKER, MUTE, KEYPAD, MSG, VIDEO, PERSON, MORE }
 
 private fun parse(d: String): Path = PathParser().parsePathString(d).toPath()
 
@@ -84,6 +84,14 @@ fun Glyph(kind: Ic, color: Color, dp: Dp) {
                 }
                 Ic.MSG -> drawPath(MSG_PATH, color)
                 Ic.VIDEO -> drawPath(VIDEO_PATH, color)
+                Ic.MORE -> {
+                    val r = size.toPx() * 0.12f
+                    val cx = center.x
+                    val cy = center.y
+                    drawCircle(color, r, androidx.compose.ui.geometry.Offset(cx, cy - size.toPx() * 0.32f))
+                    drawCircle(color, r, androidx.compose.ui.geometry.Offset(cx, cy))
+                    drawCircle(color, r, androidx.compose.ui.geometry.Offset(cx, cy + size.toPx() * 0.32f))
+                }
                 Ic.PERSON -> drawPath(PERSON_PATH, color)
             }
         }
